@@ -1,0 +1,24 @@
+name: Run AI Trainer
+on:
+  workflow_dispatch: # Cho phép bấm nút chạy thủ công
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360 # Chạy tối đa 6 tiếng mỗi lần
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - run: npm install
+      - run: node train_ai_meta.mjs
+
+      - name: Lưu file kết quả về lại
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-trainer-output
+          path: .
