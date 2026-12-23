@@ -6,6 +6,9 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 360 # Chạy tối đa 6 tiếng mỗi lần
+    defaults:
+      run:
+        working-directory: ai_trainer
     steps:
       - uses: actions/checkout@v4
 
@@ -21,4 +24,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ai-trainer-output
-          path: .
+          path: ai_trainer
