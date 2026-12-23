@@ -1,0 +1,14 @@
+{
+  "name": "bulu-ai-trainer",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Standalone headless evolutionary self-play trainer for Bulu Monster PvP AI",
+  "scripts": {
+    "start": "node train_ai_meta.mjs",
+    "report": "node train_ai_meta.mjs --report",
+    "reset": "node train_ai_meta.mjs --reset"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
